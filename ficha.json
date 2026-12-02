@@ -2,5 +2,15 @@
   "alias": "JonR y LuisR",
   "proyecto": "CountryApp",
   "descripcion": "Aplicación web que permite consultar información de países del mundo. Resuelve el problema de buscar y comparar datos como capital, población, bandera y subregión, ofreciendo búsqueda por capital, por país y por región, además de una vista de detalle de cada país.",
-  "tecnologias": ["Angular 19", "TypeScript", "RxJS", "Tailwind CSS", "DaisyUI", "REST Countries API", "Vercel"]
+  "como": "Se desarrolló con Angular 19 y TypeScript. Las consultas a la API REST Countries se manejan con RxJS, los estilos con Tailwind CSS y DaisyUI, y la aplicación se desplegó en Vercel.",
+  "tecnologias": ["Angular 19", "TypeScript", "RxJS", "Tailwind CSS", "DaisyUI", "REST Countries API", "Vercel"],
+  "imagen": "img/presentacion.jpg",
+  "logro": "Aplicación desplegada y funcionando en línea, con búsqueda por capital, por país y por región, y una vista de detalle para cada país.",
+  "pruebas": [
+    { "titulo": "Búsqueda por capital", "imagen": "img/capital.jpg" },
+    { "titulo": "Búsqueda por país", "imagen": "img/pais.jpg" },
+    { "titulo": "Búsqueda por región", "imagen": "img/region.jpg" },
+    { "titulo": "Detalle de un país", "imagen": "img/detalle.jpg" }
+  ],
+  "enlace": "https://angular-country-app-black.vercel.app"
 }

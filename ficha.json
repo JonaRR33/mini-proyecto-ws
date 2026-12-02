@@ -1,5 +1,5 @@
 {
-  "alias": "Desarrollador en Puebla",
+  "alias": "JonR y LuisR",
   "proyecto": "CountryApp",
   "descripcion": "Aplicación web que permite consultar información de países del mundo. Resuelve el problema de buscar y comparar datos como capital, población, bandera y subregión, ofreciendo búsqueda por capital, por país y por región, además de una vista de detalle de cada país.",
   "tecnologias": ["Angular 19", "TypeScript", "RxJS", "Tailwind CSS", "DaisyUI", "REST Countries API", "Vercel"]

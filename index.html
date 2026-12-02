@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha del proyecto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --fondo: #121a21;
+      --superficie: #18232d;
+      --borde: #2a3744;
+      --texto: #d4dde6;
+      --suave: #8b9bab;
+      --acento: #f08f67;
+      --rosa: #ef7ba0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    main { width: 100%; max-width: 640px; }
+
+    .autor {
+      margin: 0 0 8px;
+      color: var(--suave);
+      font-size: 1rem;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-family: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 9vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--acento);
+    }
+
+    .descripcion {
+      margin: 0 0 32px;
+      font-size: 1.1rem;
+      max-width: 60ch;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--suave);
+    }
+
+    .tecnologias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tecnologias li {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .tecnologias li:first-child {
+      background: var(--rosa);
+      border-color: var(--rosa);
+      color: #1b1015;
+    }
+
+    .origen {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde);
+      color: var(--suave);
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .origen a { color: var(--acento); }
+    .origen a:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 2px; }
+
+    .estado { color: var(--suave); font-size: 1.1rem; }
+    .error { color: var(--rosa); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ficha { animation: entrar 0.5s ease-out; }
+      @keyframes entrar { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main id="contenido">
+    <p class="estado">Cargando la ficha…</p>
+  </main>
+
+  <script>
+    // URL pública del servicio web (el ficha.json publicado en GitHub Pages).
+    // Cámbiala por la tuya si es distinta.
+    const URL_FICHA = "https://jonarr33.github.io/mini-proyecto-ws/ficha.json";
+
+    const contenido = document.getElementById("contenido");
+
+    function crear(etiqueta, clase, texto) {
+      const el = document.createElement(etiqueta);
+      if (clase) el.className = clase;
+      if (texto !== undefined) el.textContent = texto;
+      return el;
+    }
+
+    function mostrarFicha(datos) {
+      const ficha = crear("article", "ficha");
+
+      ficha.append(crear("p", "autor", datos.alias));
+      ficha.append(crear("h1", "", datos.proyecto));
+      ficha.append(crear("p", "descripcion", datos.descripcion));
+
+      ficha.append(crear("h2", "", "Tecnologías usadas"));
+      const lista = crear("ul", "tecnologias");
+      datos.tecnologias.forEach(t => lista.append(crear("li", "", t)));
+      ficha.append(lista);
+
+      const origen = crear("p", "origen", "Datos leídos del servicio web: ");
+      const enlace = crear("a", "", URL_FICHA);
+      enlace.href = URL_FICHA;
+      enlace.target = "_blank";
+      enlace.rel = "noopener";
+      origen.append(enlace);
+      ficha.append(origen);
+
+      contenido.replaceChildren(ficha);
+    }
+
+    function mostrarError(mensaje) {
+      const p = crear("p", "estado error",
+        "No se pudo cargar la ficha. Revisa que la URL del servicio web sea correcta y que GitHub Pages esté activo. Detalle: " + mensaje);
+      contenido.replaceChildren(p);
+    }
+
+    fetch(URL_FICHA)
+      .then(respuesta => {
+        if (!respuesta.ok) throw new Error("respuesta HTTP " + respuesta.status);
+        return respuesta.json();
+      })
+      .then(mostrarFicha)
+      .catch(error => mostrarError(error.message));
+  </script>
+</body>
+</html>

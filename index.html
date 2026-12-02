@@ -29,12 +29,53 @@
       font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.6;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 32px 20px;
+      padding: 40px 20px;
     }
 
-    main { width: 100%; max-width: 640px; }
+    main { width: 100%; max-width: 760px; }
+
+    .portada {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--borde);
+      margin: 0 0 28px;
+    }
+
+    .como { margin: 0 0 24px; max-width: 60ch; color: var(--texto); }
+
+    .logro {
+      margin: 0 0 36px;
+      padding: 14px 18px;
+      border-left: 4px solid var(--acento);
+      background: var(--superficie);
+      border-radius: 0 10px 10px 0;
+      max-width: 60ch;
+    }
+
+    .pruebas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 0 0 32px;
+    }
+
+    .pruebas figure { margin: 0; }
+    .pruebas img {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+    }
+    .pruebas figcaption { margin-top: 6px; color: var(--suave); font-size: 0.9rem; }
+
+    .demo { margin: 0 0 32px; }
+    .demo a { color: var(--acento); font-weight: 500; }
+    .demo a:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 2px; }
 
     .autor {
       margin: 0 0 8px;
@@ -130,17 +171,66 @@
       return el;
     }
 
+    // Las rutas de imagen de la ficha son relativas a la URL del JSON.
+    function ruta(relativa) {
+      return new URL(relativa, URL_FICHA).href;
+    }
+
+    function imagen(clase, relativa, alt) {
+      const el = crear("img", clase);
+      el.src = ruta(relativa);
+      el.alt = alt;
+      el.loading = "lazy";
+      return el;
+    }
+
     function mostrarFicha(datos) {
       const ficha = crear("article", "ficha");
+
+      if (datos.imagen) {
+        ficha.append(imagen("portada", datos.imagen, "Pantalla principal de " + datos.proyecto));
+      }
 
       ficha.append(crear("p", "autor", datos.alias));
       ficha.append(crear("h1", "", datos.proyecto));
       ficha.append(crear("p", "descripcion", datos.descripcion));
 
+      if (datos.como) {
+        ficha.append(crear("h2", "", "Cómo se desarrolló"));
+        ficha.append(crear("p", "como", datos.como));
+      }
+
       ficha.append(crear("h2", "", "Tecnologías usadas"));
       const lista = crear("ul", "tecnologias");
       datos.tecnologias.forEach(t => lista.append(crear("li", "", t)));
       ficha.append(lista);
+
+      if (datos.logro) {
+        ficha.append(crear("h2", "", "Logro"));
+        ficha.append(crear("p", "logro", datos.logro));
+      }
+
+      if (Array.isArray(datos.pruebas) && datos.pruebas.length) {
+        ficha.append(crear("h2", "", "Pruebas de que funciona"));
+        const galeria = crear("div", "pruebas");
+        datos.pruebas.forEach(prueba => {
+          const figura = crear("figure");
+          figura.append(imagen("", prueba.imagen, prueba.titulo));
+          figura.append(crear("figcaption", "", prueba.titulo));
+          galeria.append(figura);
+        });
+        ficha.append(galeria);
+      }
+
+      if (datos.enlace) {
+        const demo = crear("p", "demo");
+        const enlaceDemo = crear("a", "", "Ver la aplicación en línea");
+        enlaceDemo.href = datos.enlace;
+        enlaceDemo.target = "_blank";
+        enlaceDemo.rel = "noopener";
+        demo.append(enlaceDemo);
+        ficha.append(demo);
+      }
 
       const origen = crear("p", "origen", "Datos leídos del servicio web: ");
       const enlace = crear("a", "", URL_FICHA);
